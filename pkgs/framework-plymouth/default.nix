@@ -1,7 +1,7 @@
 {
+  lib,
   stdenvNoCC,
   fetchFromSourcehut,
-  lib,
   imagemagick,
 }:
 
@@ -23,7 +23,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-
     for image in throbber*.png; do
       [[ -e "$image" ]] || break
       magick "$image" -resize 25% "$image";
@@ -37,18 +36,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       31s/^/UseFirmwareBackground=true\n/ # display uefi logo @ shutdown
       34s/^/UseFirmwareBackground=true\n/ # display uefi logo @ reboot
     }' framework.plymouth
-
     runHook postBuild
   '';
 
   installPhase = ''
     runHook preInstall
-
     mkdir -p $out/share/plymouth/themes/framework
     cp * $out/share/plymouth/themes/framework
     substituteInPlace $out/share/plymouth/themes/framework/framework.plymouth \
       --replace-fail "/usr/" "$out/"
-
     runHook postInstall
   '';
 
@@ -60,7 +56,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     '';
     homepage = "https://git.sr.ht/~jameskupke/framework-plymouth-theme";
     license = lib.licenses.mit;
-    maintainers = [ "j-pap" ];
     platforms = lib.platforms.linux;
   };
 })

@@ -3,7 +3,7 @@
 
   outputs = { self }: {
     overlays.default = final: prev: {
-      framework-plymouth = prev.callPackage ./pkgs/framework-plymouth {};
+      framework-plymouth = prev.callPackage ./pkgs/framework-plymouth { };
     };
   };
 }
